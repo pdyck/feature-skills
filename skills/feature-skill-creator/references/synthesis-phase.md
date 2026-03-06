@@ -110,7 +110,11 @@ End with a shortcut table for common scenarios:
 6. Hardening (caching, revocation, retention, etc.)
 
 Approach-specific roadmaps with more detail live in the reference files.
-This section gives the consuming agent a high-level plan skeleton.]
+This section gives the consuming agent a high-level plan skeleton.
+
+If the feature has fundamentally different paths (different protocols,
+sync vs async, embedded vs external), fork the roadmap at the relevant
+step rather than merging everything into one generic list.]
 
 ## Universal Implementation Notes
 
@@ -130,8 +134,11 @@ approaches where relevant, reference where you saw the problem.
 Each anti-pattern should have a concrete "Fix" recommendation.]
 
 ## Research Trail
-[3-5 lines: total repos surveyed, query strategies used, language scope.
-Per-repo detail (files read, why selected) lives in the approach reference files.]
+[3-5 lines minimum. Must include: (1) total repos surveyed and how many
+clusters emerged, (2) which search strategies were used and which produced
+the best candidates, (3) language scope, (4) notable gaps in coverage or
+areas of reduced confidence. Per-repo detail lives in the approach
+reference files.]
 ```
 
 ## Per-Approach Reference File Template
@@ -170,6 +177,13 @@ the consuming agent needs most when generating an implementation plan.
 Include the full request flow if available:
 Request → [where auth context is extracted] → [where the check happens]
 → [where data is filtered] → Response]
+
+## Sequence Diagram
+
+[Mermaid sequence diagram showing the interaction between key actors
+for this approach. Derived from the deep-dive notes.
+Keep to 4-8 participants/steps. This is the first thing a consuming
+agent reads to understand the approach's moving parts.]
 
 ## Implementation Roadmap
 
@@ -216,17 +230,21 @@ Mentally simulate: "If an agent had this skill plus a CLAUDE.md for a Drizzle/Po
 - [ ] "Using This Skill" section tells the consuming agent what project context to gather
 - [ ] Each approach is condensed to ~8-12 lines in the main skill, with a link to its reference file
 - [ ] Each approach reference file includes an integration pattern and implementation roadmap
+- [ ] Each approach reference file includes a mermaid sequence diagram
 - [ ] Decision framework narrows to a specific recommendation for each scenario and points to the right reference file
 - [ ] Implementation Roadmap section provides a high-level build order
+- [ ] Implementation Roadmap forks explicitly when the feature has divergent paths
 - [ ] Universal Implementation Notes are split into "always" and "conditional"
 
 ### Content Check
 - [ ] Every approach reference has real code snippets from a reference repo (not pseudocode, not rewritten)
-- [ ] Code snippets show integration patterns (how it's wired into an app), not just API examples (how to call a function)
+- [ ] Code snippets show consumer-facing patterns (what developers write), not library internals
 - [ ] Core concepts section is self-contained and makes sense without reading approaches
+- [ ] Core Concepts covers all key abstractions including contextual ones (multi-tenant resolution, etc.) — not just protocol-level concepts
 - [ ] Anti-patterns are specific, not generic advice
 - [ ] Tradeoffs are honest (every approach has weaknesses)
-- [ ] Research trail in the main skill is concise (3-5 lines); per-repo detail lives in reference files
+- [ ] MVP scope granularity is consistent across approach references
+- [ ] Research trail includes at least 3 substantive lines (strategies, candidates, clusters, gaps)
 
 ### Stack-Agnosticism Check
 - [ ] No hardcoded language/framework bias that wasn't in the research brief

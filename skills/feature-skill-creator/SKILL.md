@@ -106,9 +106,18 @@ After synthesis, test whether the skill actually serves its purpose: helping an 
    - "Using the {feature} skill, plan {feature} for a Django/SQLAlchemy application"
 2. Mentally simulate (or actually run) each prompt against the skill.
 3. Check: Does the decision framework narrow to a specific approach? Does the approach reference file give enough detail to plan concrete implementation steps? Is anything vague or missing?
-4. If gaps are found, revise the skill. Common issues:
+4. Review the skill for content quality:
+   - Do code snippets in reference files show what developers write, or library internals?
+   - Do reference files include sequence diagrams showing actor interactions?
+   - Is MVP scope consistent in granularity across approach references?
+   - Does Core Concepts cover all key abstractions — including contextual ones (e.g. tenant resolution, connection mapping) that are easy to overlook but critical for common use cases?
+   - Does the Research Trail meet the minimum (3 substantive lines)?
+5. If gaps are found, revise the skill. Common issues:
    - Decision framework doesn't cover the user's scenario
    - Approach reference file lacks integration patterns for the chosen stack type
    - Implementation roadmap is too abstract to act on
    - "Using This Skill" section doesn't list the right project context to gather
-5. If the skill is for a user who will review it, share the test prompts and ask whether the output quality meets their expectations.
+   - Code snippets show library internals instead of consumer-facing patterns
+   - Reference files lack sequence diagrams
+   - Core Concepts misses abstractions that only surface in specific contexts (multi-tenant, multi-protocol) but are central to common use cases
+6. If the skill is for a user who will review it, share the test prompts and ask whether the output quality meets their expectations.

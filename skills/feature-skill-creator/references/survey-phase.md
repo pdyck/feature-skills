@@ -39,6 +39,10 @@ Use web search for:
 - Framework-specific integration guides
 - "Best of" lists that point to repos you may have missed
 
+### Tool Inventory
+
+Before launching sub-agents, enumerate the tools actually available to you (code search, repository search/browsing, web search, documentation lookup). Match each search strategy to the best available tool. If you have specialized code search or repository browsing tools, use them — they produce better results than raw URL fetches. If a search strategy has no suitable tool, note the gap and compensate with other strategies.
+
 ### Parallel Sub-Agent Dispatch
 
 Launch up to 4 sub-agents in parallel, one per search strategy. Each returns a candidate list with one-line classifications.
@@ -115,6 +119,8 @@ Group by **architectural approach**, not surface features. Look for fundamentall
 - Different **storage strategies** (e.g. code-defined vs. database-driven vs. external service)
 
 Aim for **4-6 distinct clusters** with 2-3 representative repos each. Discard repos that don't add a new perspective.
+
+Clustering is the exit gate for Phase 1. Do not proceed to Phase 2 until you can name your clusters and their representative repos. If a cluster has only one representative, flag it as under-represented and attempt one more targeted search.
 
 ## Research Tips
 

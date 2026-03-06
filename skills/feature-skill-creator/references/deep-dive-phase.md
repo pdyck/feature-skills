@@ -45,7 +45,10 @@ Analyze the repository {owner/repo} for its {feature} implementation.
 **Essential code pattern** (10-30 lines):
 [The snippet FROM THIS REPO that captures the architectural essence —
 the core interface, the main decision point, the central abstraction.
-Must be actual code from the repo, not rewritten. NOT boilerplate.]
+Must be actual code from the repo, not rewritten. NOT boilerplate.
+Prefer code that shows what a developer using this approach writes
+(config, route setup, middleware registration) over library internals
+they never touch. If both matter, show the consumer-facing pattern first.]
 
 **Integration pattern:**
 [How is this wired into a real application? Show the middleware, hook,
@@ -53,7 +56,12 @@ decorator, or service injection that connects this to the request lifecycle.
 If this is a library, look for example apps or integration guides that
 show real usage — not just standalone API calls. This is often the hardest
 part to figure out from a README alone, and the most valuable for someone
-implementing the pattern.]
+implementing the pattern.
+
+Include a mermaid sequence diagram showing the interaction between key
+actors (user, app, library/service, external system). Keep to 4-8
+participants/steps. If the repo doesn't have one, draft it from the
+code you read.]
 
 **Build order:**
 [If you were implementing this approach from scratch, what would you build
@@ -87,6 +95,7 @@ in v1 and add later? Distinguish between "need this to ship" and
 - Code snippets must come **from the actual repository**. Do not rewrite into a different framework.
 - The **"Files read"** field is mandatory — it's the research trail.
 - The **build order** should reflect what you'd actually implement first, not the order files appear in the repo. Look for getting-started guides, tutorials, or migration docs as clues.
+- The **MVP scope** should be granular enough to be actionable. If the approach serves multiple distinct variants (different protocols, different deployment modes), split MVP by variant.
 - If the sub-agent can't find the core implementation files, it should note what it found and what was missing.
 
 ## Cross-Repository Synthesis
