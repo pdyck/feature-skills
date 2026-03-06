@@ -238,6 +238,7 @@ Mentally simulate: "If an agent had this skill plus a CLAUDE.md for a Drizzle/Po
 
 ### Content Check
 - [ ] Every approach reference has real code snippets from a reference repo (not pseudocode, not rewritten)
+- [ ] Every approach reference lists source files read beyond READMEs — if only READMEs were read, the analysis is too shallow
 - [ ] Code snippets show consumer-facing patterns (what developers write), not library internals
 - [ ] Core concepts section is self-contained and makes sense without reading approaches
 - [ ] Core Concepts covers all key abstractions including contextual ones (multi-tenant resolution, etc.) — not just protocol-level concepts

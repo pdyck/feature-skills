@@ -28,7 +28,10 @@ Analyze the repository {owner/repo} for its {feature} implementation.
 - Language filter: {from research brief}
 
 **Your task:**
-1. Read the key implementation files (start with README, then core source files)
+1. Read the key implementation files. Start with the README to understand the
+   project, then read at least 2-3 core source files that implement the central
+   abstraction. The README tells you what the project does; the source files
+   tell you how it works architecturally. You need both.
 2. Extract structured notes in EXACTLY this format:
 
 ### {owner/repo}
@@ -93,7 +96,7 @@ in v1 and add later? Distinguish between "need this to ship" and
 - The **essential code pattern** must be concrete enough that an agent could use it as a structural reference when generating implementation code.
 - The **integration pattern** is equally important — it shows how the library/pattern connects to a real application's request lifecycle, not just how to call its API in isolation.
 - Code snippets must come **from the actual repository**. Do not rewrite into a different framework.
-- The **"Files read"** field is mandatory — it's the research trail.
+- The **"Files read"** field is mandatory — it's the research trail. It must include at least 2-3 source files beyond the README. If "Files read" lists only READMEs or config files, the analysis is too shallow.
 - The **build order** should reflect what you'd actually implement first, not the order files appear in the repo. Look for getting-started guides, tutorials, or migration docs as clues.
 - The **MVP scope** should be granular enough to be actionable. If the approach serves multiple distinct variants (different protocols, different deployment modes), split MVP by variant.
 - If the sub-agent can't find the core implementation files, it should note what it found and what was missing.
